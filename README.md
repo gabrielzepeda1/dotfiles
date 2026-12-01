@@ -20,13 +20,17 @@ wezterm/
 
 | Package | Tool | What it configures |
 |---|---|---|
-| `aerospace` | [AeroSpace](https://github.com/nikitabobko/AeroSpace) | Tiling WM — workspaces, `alt-hjkl` focus/move, app → workspace routing |
+| `spaceman` | [Spaceman](https://github.com/anomalyco/spaceman) | Tiling WM — workspaces, `alt-hjkl` focus/move, app → workspace routing |
 | `git` | Git | Global identity, SSH signing, `delta` pager, rebase-on-pull, work identity conditional include |
 | `homebrew` | Homebrew | `.Brewfile` — all taps, formulas, and casks; `brew bundle` to install everything |
 | `nvim` | Neovim *(submodule)* | Full Neovim config — tracked separately at [`gabrielzepeda1/nvim`](https://github.com/gabrielzepeda1/nvim) |
 | `opencode` | [OpenCode](https://opencode.ai) | AI coding agent — autoupdate, `context7` MCP server, npm manifest/lockfile for plugin dependencies |
 | `wezterm` | WezTerm | Terminal — Kanagawa Bones, JetBrains Mono, keybindings |
 | `zsh` | Zsh | Shell — Starship prompt, aliases, `eza`/`zoxide`/`bat`/`fzf`, `mise`, plugins |
+
+Spaceman stores its config outside `~/.config`, so its package mirrors that path:
+`spaceman/Library/Application Support/Spaceman/config.toml` → `~/Library/Application Support/Spaceman/config.toml`.
+The old `aerospace/` package is kept for rollback but is no longer stowed or installed.
 
 ## Quick Start (macOS)
 

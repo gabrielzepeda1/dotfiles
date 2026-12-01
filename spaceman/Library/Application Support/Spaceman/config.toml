@@ -1,0 +1,294 @@
+# Spaceman — managed with Stow from ~/dotfiles/spaceman.
+# Live path: ~/Library/Application Support/Spaceman/config.toml
+# Migrated from AeroSpace (~/dotfiles/aerospace, kept for rollback).
+#
+# Workspaces: A AI, B Browsers, C Communications, E Editor, F Utilities,
+# M Media, N Notes, P Personal finance, T Terminal, W Work; 1-10 general.
+# Option+key switches workspace; Option+Shift+key moves a window there.
+# Docs: https://github.com/anomalyco/spaceman/blob/dev/docs/configuration.md
+
+version = 1
+
+[settings]
+# AeroSpace's "tiles" layout maps closest to "columns" (equal siblings).
+# Use "dwindle" for binary space partitioning instead.
+layout = "columns"
+
+# Non-activating workspace capsule; set false if you prefer no HUD.
+hud = true
+hud_style = "icons"
+hud_position = "bottom"
+
+# AeroSpace's move-mouse window-lazy-center. Spaceman warps only for explicit
+# focus actions, and only when the pointer is outside the target window.
+mouse_follows_focus = "window"
+
+[settings.gaps]
+# AeroSpace had inner.horizontal = inner.vertical = 5 and outer = 5 on all sides.
+inner = 5
+outer = 5
+
+[shortcuts]
+defaults = true
+
+[shortcuts.bindings]
+# AeroSpace's service mode (alt+shift+;) promoted to direct chords.
+# Spaceman has no modes; config reload is automatic and close-all-but-current
+# has no equivalent. Built-in Option+Shift+Space already toggles float.
+"alt+shift+s" = "balance"    # was service-mode b (alt+shift+b moves to workspace B)
+"alt+shift+r" = "retile"     # closest to service-mode r: flatten-workspace-tree
+"alt+shift+g" = "fullscreen" # carried over from AeroSpace's alt-shift-g
+
+[labs]
+# AeroSpace's on-window-detected applies to every window; Spaceman's bundle-level
+# route rules apply only to an app's first window unless windows = "all" is set
+# (used below), which this lab unlocks.
+route_all_windows = true
+activity = true
+
+# --- App routing, carried over from AeroSpace's [[on-window-detected]] ---
+
+# A — AI
+[[rules]]
+bundle_id = "com.openai.codex"
+action = "route"
+workspace = "A"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.anthropic.claudefordesktop"
+action = "route"
+workspace = "A"
+windows = "all"
+
+[[rules]]
+bundle_id = "ai.opencode.desktop"
+action = "route"
+workspace = "A"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.t3tools.t3code"
+action = "route"
+workspace = "A"
+windows = "all"
+
+# B — Browsers
+[[rules]]
+bundle_id = "com.microsoft.edgemac"
+action = "route"
+workspace = "B"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.brave.Browser"
+action = "route"
+workspace = "B"
+windows = "all"
+
+[[rules]]
+bundle_id = "org.mozilla.firefox"
+action = "route"
+workspace = "B"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.Safari"
+action = "route"
+workspace = "B"
+windows = "all"
+
+# C — Communications
+[[rules]]
+bundle_id = "net.whatsapp.WhatsApp"
+action = "route"
+workspace = "C"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.hnc.Discord"
+action = "route"
+workspace = "C"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.MobileSMS"
+action = "route"
+workspace = "C"
+windows = "all"
+
+[[rules]]
+bundle_id = "ru.keepcoder.Telegram"
+action = "route"
+workspace = "C"
+windows = "all"
+
+# E — Editor
+[[rules]]
+bundle_id = "dev.zed.Zed"
+action = "route"
+workspace = "E"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.microsoft.VSCode"
+action = "route"
+workspace = "E"
+windows = "all"
+
+# F — Utilities
+[[rules]]
+bundle_id = "io.ente.auth.mac"
+action = "route"
+workspace = "F"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.finder"
+action = "route"
+workspace = "F"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.ActivityMonitor"
+action = "route"
+workspace = "F"
+windows = "all"
+
+# Passwords is a built-in floating app in Spaceman: a route rule keeps it
+# floating but opens it on F (AeroSpace forced it to tile).
+[[rules]]
+bundle_id = "com.apple.Passwords"
+action = "route"
+workspace = "F"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.findmy"
+action = "route"
+workspace = "F"
+windows = "all"
+
+[[rules]]
+bundle_id = "me.proton.pass.electron"
+action = "route"
+workspace = "F"
+windows = "all"
+
+# Hex is also a built-in floating app in Spaceman. Spaceman cannot route and
+# tile the same window with one rule; this keeps the F routing and accepts
+# floating. Swap to action = "tile" to force tiling and lose the routing.
+[[rules]]
+bundle_id = "anomaly.hex"
+action = "route"
+workspace = "F"
+windows = "all"
+
+# M — Media
+[[rules]]
+bundle_id = "com.spotify.client"
+action = "route"
+workspace = "M"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.Music"
+action = "route"
+workspace = "M"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.brave.Browser.app.cinhimbnkkaeohfgghhklpknlkffjgod"
+action = "route"
+workspace = "M"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.colliderli.iina"
+action = "route"
+workspace = "M"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.stremio.pal"
+action = "route"
+workspace = "M"
+windows = "all"
+
+# N — Notes
+[[rules]]
+bundle_id = "md.obsidian"
+action = "route"
+workspace = "N"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.Notes"
+action = "route"
+workspace = "N"
+windows = "all"
+
+# P — Personal finance
+[[rules]]
+bundle_id = "com.copilot.production"
+action = "route"
+workspace = "P"
+windows = "all"
+
+# T — Terminal
+[[rules]]
+bundle_id = "com.github.wez.wezterm"
+action = "route"
+workspace = "T"
+windows = "all"
+
+# W — Work
+[[rules]]
+bundle_id = "com.tinyspeck.slackmacgap"
+action = "route"
+workspace = "W"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.microsoft.teams2"
+action = "route"
+workspace = "W"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.mail"
+action = "route"
+workspace = "W"
+windows = "all"
+
+[[rules]]
+bundle_id = "ch.protonmail.desktop"
+action = "route"
+workspace = "W"
+windows = "all"
+
+[[rules]]
+bundle_id = "asc.onlyoffice.ONLYOFFICE"
+action = "route"
+workspace = "W"
+windows = "all"
+
+[[workspaces]]
+workspace = "C"
+monitor = "secondary"
+
+[[workspaces]]
+workspace = "M"
+monitor = "secondary"
+
+[[workspaces]]
+workspace = "B"
+monitor = "secondary"
+
+[[workspaces]]
+workspace = "W"
+monitor = "secondary"
+
+[[workspaces]]
+workspace = "F"
+monitor = "secondary"

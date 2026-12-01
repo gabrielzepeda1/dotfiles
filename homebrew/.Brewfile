@@ -5,7 +5,7 @@
 
 # Curated Homebrew packages and applications.
 
-tap "nikitabobko/tap"
+tap "anomalyco/tap", trusted: true
 tap "abue-ammar/tinycast", trusted: true
 tap "crmne/tap", trusted: { casks: ["fastpotify"] }
 
@@ -39,7 +39,6 @@ brew "zsh-history-substring-search"
 brew "zsh-syntax-highlighting"
 
 # macOS applications and fonts
-cask "aerospace"
 cask "betterdisplay"
 cask "chatgpt"
 cask "claude"
@@ -56,6 +55,7 @@ cask "qbittorrent"
 cask "raycast"
 cask "shottr"
 cask "slack"
+cask "anomalyco/tap/spaceman"
 cask "spotify"
 cask "stats"
 cask "stremio"

@@ -10,9 +10,6 @@
 version = 1
 
 [settings]
-# AeroSpace's "tiles" layout maps closest to "columns" (equal siblings).
-# Use "dwindle" for binary space partitioning instead.
-layout = "columns"
 
 # Non-activating workspace capsule; set false if you prefer no HUD.
 hud = true
@@ -24,9 +21,11 @@ hud_position = "bottom"
 mouse_follows_focus = "window"
 
 [settings.gaps]
-# AeroSpace had inner.horizontal = inner.vertical = 5 and outer = 5 on all sides.
-inner = 5
 outer = 5
+top = 0
+bottom = 0
+left = 0
+right = 0
 
 [shortcuts]
 defaults = true
@@ -40,11 +39,9 @@ defaults = true
 "alt+shift+g" = "fullscreen" # carried over from AeroSpace's alt-shift-g
 
 [labs]
-# AeroSpace's on-window-detected applies to every window; Spaceman's bundle-level
-# route rules apply only to an app's first window unless windows = "all" is set
-# (used below), which this lab unlocks.
-route_all_windows = true
 activity = true
+float_follows_display = true
+single_window_height = true
 
 # --- App routing, carried over from AeroSpace's [[on-window-detected]] ---
 
@@ -278,17 +275,21 @@ workspace = "C"
 monitor = "secondary"
 
 [[workspaces]]
-workspace = "M"
-monitor = "secondary"
-
-[[workspaces]]
-workspace = "B"
-monitor = "secondary"
-
-[[workspaces]]
 workspace = "W"
 monitor = "secondary"
 
 [[workspaces]]
 workspace = "F"
+monitor = "secondary"
+
+[[workspaces]]
+workspace = "N"
+monitor = "secondary"
+
+[[workspaces]]
+workspace = "M"
+monitor = "secondary"
+
+[[workspaces]]
+workspace = "A"
 monitor = "secondary"

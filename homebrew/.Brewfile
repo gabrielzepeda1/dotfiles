@@ -51,6 +51,7 @@ cask "anomalyco/tap/spaceman"
 cask "tailscale-app"
 cask "abue-ammar/tinycast/tinycast"
 cask "vorssaint"
+cask "visual-studio-code"
 cask "wezterm"
 cask "zed"
 

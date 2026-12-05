@@ -22,7 +22,7 @@ wezterm/
 |---|---|---|
 | `spaceman` | [Spaceman](https://github.com/anomalyco/spaceman) | Tiling WM — workspaces, `alt-hjkl` focus/move, app → workspace routing |
 | `git` | Git | Global identity, SSH signing, `delta` pager, rebase-on-pull, work identity conditional include |
-| `homebrew` | Homebrew | `.Brewfile` — all taps, formulas, and casks; `brew bundle` to install everything |
+| `homebrew` | Homebrew | `.Brewfile` — shared core plus `.Brewfile.work` / `.Brewfile.personal` profiles; `brew bundle --global` to install |
 | `nvim` | Neovim *(submodule)* | Full Neovim config — tracked separately at [`gabrielzepeda1/nvim`](https://github.com/gabrielzepeda1/nvim) |
 | `opencode` | [OpenCode](https://opencode.ai) | AI coding agent — autoupdate, `context7` MCP server, npm manifest/lockfile for plugin dependencies |
 | `wezterm` | WezTerm | Terminal — Kanagawa Bones, JetBrains Mono, keybindings |
@@ -39,10 +39,10 @@ The old `aerospace/` package is kept for rollback but is no longer stowed or ins
 ```sh
 git clone --recurse-submodules <repo-url> ~/dotfiles
 cd ~/dotfiles
-./scripts/bootstrap.sh
+./scripts/bootstrap.sh work   # or: personal
 ```
 
-The script runs `brew bundle` against `homebrew/.Brewfile`, then Stows each package. Stow reports conflicts rather than overwriting existing files; resolve any conflicts and rerun the script. The Brewfile is a curated list of CLI tools, apps, and required taps. VS Code extensions are not managed by this repository. Docker CLI and Podman are included; Docker Desktop is not. Node.js versions are managed with mise, with pnpm installed through Homebrew.
+The script saves the machine profile to `~/.brew_profile`, runs `brew bundle` against `homebrew/.Brewfile`, then Stows each package. `.Brewfile` holds the core shared by every machine and loads `.Brewfile.work` or `.Brewfile.personal` on top, based on `$HOMEBREW_DOTFILES_PROFILE` or `~/.brew_profile`. After the first run, the profile argument is optional. Stow reports conflicts rather than overwriting existing files; resolve any conflicts and rerun the script. The Brewfile is a curated list of CLI tools, apps, and required taps. VS Code extensions are not managed by this repository. Docker CLI and Podman are included; Docker Desktop is not. Node.js versions are managed with mise, with pnpm installed through Homebrew.
 
 After Stowing the Homebrew package, use `brew bundle --global` to install packages or `brew bundle check --global` to check for missing packages. Removing a Brewfile entry does not uninstall existing software.
 

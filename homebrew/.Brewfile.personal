@@ -1,0 +1,11 @@
+# Personal machine additions — loaded by .Brewfile when the profile is "personal".
+
+# Applications
+cask "ente-auth"
+cask "mac-mouse-fix"
+cask "proton-pass"
+cask "qbittorrent"
+cask "spotify"
+cask "telegram"
+cask "utm"
+cask "whatsapp"

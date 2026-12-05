@@ -1,0 +1,11 @@
+# Work machine additions — loaded by .Brewfile when the profile is "work".
+
+# Container and CI tooling
+brew "act"
+brew "docker"
+brew "podman"
+
+# Applications
+cask "chatgpt"
+cask "microsoft-edge"
+cask "slack"

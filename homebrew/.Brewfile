@@ -2,23 +2,22 @@
 # Install everything: brew bundle --global
 # Check what's missing: brew bundle check --global
 # Preview unlisted packages: brew bundle cleanup --global
-
-# Curated Homebrew packages and applications.
+#
+# This file is the core shared by every machine. A profile file
+# (.Brewfile.work or .Brewfile.personal) is layered on top, chosen by
+# $HOMEBREW_DOTFILES_PROFILE or, failing that, the machine-local ~/.brew_profile
+# (written by scripts/bootstrap.sh).
 
 tap "anomalyco/tap", trusted: true
 tap "abue-ammar/tinycast", trusted: true
-tap "crmne/tap", trusted: { casks: ["fastpotify"] }
 
 # Command-line tools and runtimes
-brew "act"
 brew "bat"
-brew "docker"
 brew "eza"
 brew "fzf"
 brew "gh"
 brew "git"
 brew "git-delta"
-brew "git-filter-repo"
 brew "lazygit"
 brew "mise"
 brew "neovim"
@@ -27,7 +26,6 @@ brew "ripgrep"
 brew "opencode"
 brew "openjdk"
 brew "pnpm"
-brew "podman"
 brew "starship"
 brew "stow"
 brew "tlrc"
@@ -40,29 +38,33 @@ brew "zsh-syntax-highlighting"
 
 # macOS applications and fonts
 cask "betterdisplay"
-cask "chatgpt"
+cask "brave-browser"
 cask "claude"
 cask "claude-code@latest"
-cask "ente-auth"
-cask "fastpotify"
 cask "font-jetbrains-mono-nerd-font"
-cask "helium-browser"
-cask "mac-mouse-fix"
-cask "microsoft-edge"
-cask "obs"
+cask "anomalyco/tap/hex"
+cask "iina"
 cask "obsidian"
-cask "qbittorrent"
-cask "raycast"
+cask "opencode-desktop"
 cask "shottr"
-cask "slack"
 cask "anomalyco/tap/spaceman"
-cask "spotify"
-cask "stats"
-cask "stremio"
-cask "telegram"
+cask "tailscale-app"
 cask "abue-ammar/tinycast/tinycast"
-cask "utm"
-cask "vlc"
+cask "vorssaint"
 cask "wezterm"
-cask "whatsapp"
 cask "zed"
+
+# Machine profile
+brew_profile = ENV.fetch("HOMEBREW_DOTFILES_PROFILE") do
+  profile_file = File.expand_path("~/.brew_profile")
+  File.exist?(profile_file) ? File.read(profile_file).strip : ""
+end
+
+unless brew_profile.empty?
+  profile_brewfile = File.join(File.dirname(__FILE__), ".Brewfile.#{brew_profile}")
+  unless File.exist?(profile_brewfile)
+    raise "Unknown Brewfile profile #{brew_profile.inspect}: #{profile_brewfile} not found"
+  end
+
+  instance_eval(File.read(profile_brewfile), profile_brewfile)
+end

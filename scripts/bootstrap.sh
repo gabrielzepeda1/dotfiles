@@ -14,7 +14,20 @@ fi
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-brew bundle --file="$DOTFILES_DIR/homebrew/.Brewfile"
+# Machine profile: work or personal. Saved to ~/.brew_profile so later
+# `brew bundle --global` runs pick the same profile.
+PROFILE_FILE="$HOME/.brew_profile"
+profile="${1:-}"
+if [[ -z "$profile" && -f "$PROFILE_FILE" ]]; then
+    profile="$(<"$PROFILE_FILE")"
+fi
+if [[ "$profile" != "work" && "$profile" != "personal" ]]; then
+    printf 'Usage: %s <work|personal>\n' "$0" >&2
+    exit 1
+fi
+printf '%s\n' "$profile" > "$PROFILE_FILE"
+
+HOMEBREW_DOTFILES_PROFILE="$profile" brew bundle --file="$DOTFILES_DIR/homebrew/.Brewfile"
 
 # Spaceman writes logs and window state beside its config. Create the real
 # directory first so Stow links only config.toml, not the whole folder.

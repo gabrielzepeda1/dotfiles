@@ -34,6 +34,8 @@ HOMEBREW_DOTFILES_PROFILE="$profile" brew bundle --file="$DOTFILES_DIR/homebrew/
 mkdir -p "$HOME/Library/Application Support/Spaceman"
 # Same for Zed: its rules library (prompts/) lives beside settings.json.
 mkdir -p "$HOME/.config/zed"
+# Hex keeps models, history and a local API token beside settings.json.
+mkdir -p "$HOME/Library/Application Support/hex"
 
 stow --dir="$DOTFILES_DIR" --target="$HOME" --restow \
-	git homebrew nvim opencode spaceman starship wezterm zed zsh
+	git hex homebrew nvim opencode spaceman starship wezterm zed zsh

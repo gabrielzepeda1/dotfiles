@@ -22,6 +22,7 @@ wezterm/
 |---|---|---|
 | `spaceman` | [Spaceman](https://github.com/anomalyco/spaceman) | Tiling WM — workspaces, `alt-hjkl` focus/move, app → workspace routing |
 | `git` | Git | Global identity, SSH signing, `delta` pager, rebase-on-pull, work identity conditional include |
+| `hex` | [Hex](https://github.com/anomalyco/hex) | Dictation — hotkeys, transcription model, labs toggles (`settings.json` only; Hex keeps the link on save) |
 | `homebrew` | Homebrew | `.Brewfile` — shared core plus `.Brewfile.work` / `.Brewfile.personal` profiles; `brew bundle --global` to install |
 | `nvim` | Neovim *(submodule)* | Full Neovim config — tracked separately at [`gabrielzepeda1/nvim`](https://github.com/gabrielzepeda1/nvim) |
 | `opencode` | [OpenCode](https://opencode.ai) | AI coding agent — autoupdate, `context7` MCP server, npm manifest/lockfile for plugin dependencies |
@@ -31,6 +32,7 @@ wezterm/
 
 Spaceman stores its config outside `~/.config`, so its package mirrors that path:
 `spaceman/Library/Application Support/Spaceman/config.toml` → `~/Library/Application Support/Spaceman/config.toml`.
+Hex is the same: `hex/Library/Application Support/hex/settings.json` is the only file tracked; `local-api.json` holds an API token and must never be committed.
 The old `aerospace/` package is kept for rollback but is no longer stowed or installed.
 
 ## Quick Start (macOS)

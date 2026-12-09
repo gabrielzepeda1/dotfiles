@@ -46,6 +46,8 @@ The script saves the machine profile to `~/.brew_profile`, runs `brew bundle` ag
 
 To apply macOS system settings (Dock, Spaces, menu bar, Finder, keyboard, trackpad), run `./scripts/macos.sh`. Add `--dry-run` to preview the changes without writing anything. The script is safe to rerun. The Dock app list follows the profile in `~/.brew_profile`.
 
+On the always-on Mac mini, also run `./scripts/macos-server.sh` (with `--dry-run` to preview). It keeps the Mac awake, restarts it after a power failure, turns on SSH and allows key logins only. Copy your laptop's key over first with `ssh-copy-id`; without a key it leaves password logins on. It refuses to run on a laptop.
+
 After Stowing the Homebrew package, use `brew bundle --global` to install packages or `brew bundle check --global` to check for missing packages. Removing a Brewfile entry does not uninstall existing software.
 
 To upgrade Homebrew packages, run `./scripts/brew-upgrade.sh`, or add `--dry-run` to preview. It upgrades command-line tools and apps that aren't open, and reports Brewfile packages that aren't installed. Run it with `--install` once per Mac to schedule it for Sundays at 10:00, or `--uninstall` to remove the schedule. The log is `~/Library/Logs/brew-upgrade.log`.

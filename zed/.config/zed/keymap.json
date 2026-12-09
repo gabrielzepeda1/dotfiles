@@ -1,0 +1,20 @@
+// Zed keybindings — managed by dotfiles (stow zed → ~/.config/zed/keymap.json).
+// Docs: https://zed.dev/docs/key-bindings
+[
+  {
+    // Zed's defaults today; bound here so they keep working if those change.
+    "context": "Workspace",
+    "bindings": {
+      "cmd-b": "workspace::ToggleLeftDock",
+      "cmd-r": "workspace::ToggleRightDock"
+    }
+  },
+  {
+    // Replaces cmd-g "find next match" in editors. In search, press Enter
+    // (or n in vim mode) for the next match.
+    "context": "Editor && mode == full",
+    "bindings": {
+      "cmd-g": "go_to_line::Toggle"
+    }
+  }
+]

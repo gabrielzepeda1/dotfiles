@@ -32,6 +32,8 @@ HOMEBREW_DOTFILES_PROFILE="$profile" brew bundle --file="$DOTFILES_DIR/homebrew/
 # Spaceman writes logs and window state beside its config. Create the real
 # directory first so Stow links only config.toml, not the whole folder.
 mkdir -p "$HOME/Library/Application Support/Spaceman"
+# Same for Zed: its rules library (prompts/) lives beside settings.json.
+mkdir -p "$HOME/.config/zed"
 
 stow --dir="$DOTFILES_DIR" --target="$HOME" --restow \
-	git homebrew nvim opencode spaceman starship wezterm zsh
+	git homebrew nvim opencode spaceman starship wezterm zed zsh

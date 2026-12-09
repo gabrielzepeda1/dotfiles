@@ -26,6 +26,7 @@ wezterm/
 | `nvim` | Neovim *(submodule)* | Full Neovim config — tracked separately at [`gabrielzepeda1/nvim`](https://github.com/gabrielzepeda1/nvim) |
 | `opencode` | [OpenCode](https://opencode.ai) | AI coding agent — autoupdate, `context7` MCP server, npm manifest/lockfile for plugin dependencies |
 | `wezterm` | WezTerm | Terminal — Kanagawa Bones, JetBrains Mono, keybindings |
+| `zed` | [Zed](https://zed.dev) | Editor — vim mode, Kanagawa theme, files left / git + agent right, `cmd-b`/`cmd-r` panel toggles, `cmd-g` go to line, extensions via `auto_install_extensions` |
 | `zsh` | Zsh | Shell — Starship prompt, aliases, `eza`/`zoxide`/`bat`/`fzf`, `mise`, plugins |
 
 Spaceman stores its config outside `~/.config`, so its package mirrors that path:

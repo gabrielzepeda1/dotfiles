@@ -1,0 +1,58 @@
+// Zed settings — managed by dotfiles (stow zed → ~/.config/zed/settings.json).
+// Docs: https://zed.dev/docs/configuring-zed
+// Defaults: run `zed: open default settings` from the command palette.
+{
+  "vim_mode": true,
+  "cli_default_open_behavior": "existing_window",
+
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Kanagawa Wave - No Italics"
+  },
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Catppuccin Macchiato"
+  },
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+
+  // Show a function's parameters while typing its arguments (off by default).
+  "auto_signature_help": true,
+  // Inline type and parameter-name labels; ctrl-: toggles them per editor.
+  "inlay_hints": {
+    "enabled": true
+  },
+
+  // Left: files. Right: git and the agent. cmd-b and cmd-r toggle them (keymap.json).
+  "project_panel": { "dock": "left" },
+  "outline_panel": { "dock": "left" },
+  "collaboration_panel": { "dock": "left" },
+  "git_panel": { "dock": "right" },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+
+  "markdown_preview": {
+    "limit_content_width": false
+  },
+
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+
+  // Installed on any Mac that uses this file. Unlisted extensions are left alone.
+  "auto_install_extensions": {
+    "catppuccin-icons": true,
+    "dockerfile": true,
+    "git-firefly": true,
+    "html": true,
+    "kanagawa-themes": true,
+    "lua": true,
+    "toml": true
+  }
+}

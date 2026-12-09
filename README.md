@@ -44,7 +44,11 @@ cd ~/dotfiles
 
 The script saves the machine profile to `~/.brew_profile`, runs `brew bundle` against `homebrew/.Brewfile`, then Stows each package. `.Brewfile` holds the core shared by every machine and loads `.Brewfile.work` or `.Brewfile.personal` on top, based on `$HOMEBREW_DOTFILES_PROFILE` or `~/.brew_profile`. After the first run, the profile argument is optional. Stow reports conflicts rather than overwriting existing files; resolve any conflicts and rerun the script. The Brewfile is a curated list of CLI tools, apps, and required taps. VS Code extensions are not managed by this repository. Docker CLI and Podman are included; Docker Desktop is not. Node.js versions are managed with mise, with pnpm installed through Homebrew.
 
+To apply macOS system settings (Dock, Spaces, menu bar, Finder, keyboard, trackpad), run `./scripts/macos.sh`. Add `--dry-run` to preview the changes without writing anything. The script is safe to rerun. The Dock app list follows the profile in `~/.brew_profile`.
+
 After Stowing the Homebrew package, use `brew bundle --global` to install packages or `brew bundle check --global` to check for missing packages. Removing a Brewfile entry does not uninstall existing software.
+
+To upgrade Homebrew packages, run `./scripts/brew-upgrade.sh`, or add `--dry-run` to preview. It upgrades command-line tools and apps that aren't open, and reports Brewfile packages that aren't installed. Run it with `--install` once per Mac to schedule it for Sundays at 10:00, or `--uninstall` to remove the schedule. The log is `~/Library/Logs/brew-upgrade.log`.
 
 To link just one package after setup:
 

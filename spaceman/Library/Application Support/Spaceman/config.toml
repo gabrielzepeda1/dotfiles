@@ -269,27 +269,3 @@ bundle_id = "asc.onlyoffice.ONLYOFFICE"
 action = "route"
 workspace = "W"
 windows = "all"
-
-[[workspaces]]
-workspace = "C"
-monitor = "secondary"
-
-[[workspaces]]
-workspace = "W"
-monitor = "secondary"
-
-[[workspaces]]
-workspace = "F"
-monitor = "secondary"
-
-[[workspaces]]
-workspace = "N"
-monitor = "secondary"
-
-[[workspaces]]
-workspace = "M"
-monitor = "secondary"
-
-[[workspaces]]
-workspace = "A"
-monitor = "secondary"

@@ -7,5 +7,10 @@ brew "podman"
 
 # Applications
 cask "chatgpt"
+cask "datagrip"
+cask "dbeaver-community"
+cask "figma@beta"
 cask "microsoft-edge"
+cask "microsoft-outlook"
+cask "microsoft-teams"
 cask "slack"

@@ -2,7 +2,6 @@
 
 # Applications
 cask "ente-auth"
-cask "mac-mouse-fix"
 cask "proton-pass"
 cask "qbittorrent"
 cask "spotify"

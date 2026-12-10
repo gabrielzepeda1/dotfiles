@@ -91,3 +91,5 @@ fi
 
 # -- Starship ---
 eval "$(starship init zsh)"
+
+alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"

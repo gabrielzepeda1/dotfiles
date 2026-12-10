@@ -5,3 +5,5 @@ node_modules/
 # OpenCode plugin deps: untracked until a plugin needs them
 opencode/.config/opencode/package.json
 opencode/.config/opencode/package-lock.json
+# OpenCode service credentials (password) — never commit
+opencode/.config/opencode/service.json

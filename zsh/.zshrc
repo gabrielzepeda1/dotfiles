@@ -62,6 +62,7 @@ alias edit-zsh="nvim ~/.zshrc"
 alias reload-zsh="source ~/.zshrc"
 alias c="clear"
 alias e="exit"
+alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
 # --- pnpm ---
 export PNPM_HOME="$HOME/Library/pnpm"
@@ -91,5 +92,3 @@ fi
 
 # -- Starship ---
 eval "$(starship init zsh)"
-
-alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"

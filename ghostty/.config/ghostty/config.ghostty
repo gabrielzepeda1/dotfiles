@@ -1,0 +1,38 @@
+# Ghostty config — ported from wezterm/.wezterm.lua.
+# Reload with cmd+shift+, (Ghostty doesn't watch the file).
+# Docs: `ghostty +show-config --default --docs` or https://ghostty.org/docs/config
+
+# --- Appearance ---
+theme = One Double Dark
+font-family = JetBrains Mono
+font-size = 13
+# WezTerm line_height = 1.2
+adjust-cell-height = 20%
+
+# Background-colored titlebar with traffic lights, the closest match to
+# WezTerm's INTEGRATED_BUTTONS. The titlebar reserves room for the buttons,
+# so the 1.5-cell top padding WezTerm needed isn't required here.
+macos-titlebar-style = transparent
+window-padding-y = 8
+
+# --- Cursor ---
+cursor-style = bar
+cursor-style-blink = true
+
+# --- Behavior ---
+confirm-close-surface = false
+# cmd+n opens new windows in $HOME (as WezTerm did); tabs and splits
+# still inherit the current directory.
+window-inherit-working-directory = false
+# Remote hosts (e.g. the mini) don't know TERM=xterm-ghostty, which breaks
+# backspace/arrow keys over ssh. Install Ghostty's terminfo on first connect;
+# if that fails, fall back to TERM=xterm-256color.
+shell-integration-features = ssh-terminfo,ssh-env
+
+# --- Keybindings ---
+# Shift+Enter sends ESC+CR (newline without submit in Claude Code etc.).
+keybind = shift+enter=text:\x1b\r
+# Not needed — Ghostty's macOS defaults already do these:
+#   opt+left/right -> esc:b / esc:f   (word jump)
+#   cmd+left/right -> ctrl-a / ctrl-e (line start/end)
+#   cmd+backspace  -> ctrl-u          (delete line)

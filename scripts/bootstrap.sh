@@ -38,4 +38,4 @@ mkdir -p "$HOME/.config/zed"
 mkdir -p "$HOME/Library/Application Support/hex"
 
 stow --dir="$DOTFILES_DIR" --target="$HOME" --restow \
-	git hex homebrew nvim opencode spaceman starship wezterm zed zsh
+	ghostty git hex homebrew nvim opencode spaceman starship wezterm zed zsh

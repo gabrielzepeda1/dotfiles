@@ -21,6 +21,7 @@ wezterm/
 | Package | Tool | What it configures |
 |---|---|---|
 | `spaceman` | [Spaceman](https://github.com/anomalyco/spaceman) | Tiling WM — workspaces, `alt-hjkl` focus/move, app → workspace routing |
+| `ghostty` | [Ghostty](https://ghostty.org) | Terminal — One Double Dark, JetBrains Mono, shift+enter; mirrors the WezTerm setup |
 | `git` | Git | Global identity, SSH signing, `delta` pager, rebase-on-pull, work identity conditional include |
 | `hex` | [Hex](https://github.com/anomalyco/hex) | Dictation — hotkeys, transcription model, labs toggles (`settings.json` only; Hex keeps the link on save) |
 | `homebrew` | Homebrew | `.Brewfile` — shared core plus `.Brewfile.work` / `.Brewfile.personal` profiles; `brew bundle --global` to install |
